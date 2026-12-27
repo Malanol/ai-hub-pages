@@ -28,7 +28,8 @@ async function snapshot(sha,id){
    if(pic)value=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(b)});
    else value=await b.text();
   }
-  fresh.set(p,{hash,value});return value;
+  fresh.set(p,{hash,value});
+  if(id===session&&!seen)$('output').textContent='Загружаю офис · прочитано файлов: '+fresh.size;return value;
  }
  const json=async p=>JSON.parse(await get(p));
  const staff={},docs={},db={},labels=await json('system/collections.json'),departments=await json('organization/departments.json');
